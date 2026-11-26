@@ -257,7 +257,7 @@ class Artist:
         end_date=None,
         offset=0,
         limit=100,
-        sort="asc",
+        sort="desc",
     ):
         """
         Get an artist's followers across services.
@@ -268,7 +268,7 @@ class Artist:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
-        :param sort: Sort. Available value asc|desc. Default: asc.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
 
@@ -281,7 +281,11 @@ class Artist:
             "sort": sort,
         }
         result = request_looper(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     def get_local_audience(
@@ -291,6 +295,7 @@ class Artist:
         end_date=None,
         offset=0,
         limit=100,
+        sort="desc",
     ):
         """
         Get all values for artist followers for a month and located followers for a given date within that month.
@@ -301,6 +306,7 @@ class Artist:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
 
@@ -310,9 +316,14 @@ class Artist:
             "endDate": end_date,
             "offset": offset,
             "limit": limit,
+            "sort": sort,
         }
         result = request_looper(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     def get_streaming_audience(
@@ -322,6 +333,7 @@ class Artist:
         end_date=None,
         offset=0,
         limit=100,
+        sort="desc",
     ):
         """
         Get the value for listeners/streams/views per artist.
@@ -332,6 +344,7 @@ class Artist:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
         endpoint = f"/api/v2/artist/{artist_uuid}/streaming/{platform}/listening"
@@ -340,9 +353,14 @@ class Artist:
             "endDate": end_date,
             "offset": offset,
             "limit": limit,
+            "sort": sort,
         }
         result = request_looper(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     def get_local_streaming_audience(
@@ -352,6 +370,7 @@ class Artist:
         end_date=None,
         offset=0,
         limit=100,
+        sort="desc",
     ):
         """
         Get daily values for Spotify monthly listeners and YouTube views per artist.
@@ -362,6 +381,7 @@ class Artist:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
         endpoint = f"/api/v2/artist/{artist_uuid}/streaming/{platform}"
@@ -370,9 +390,14 @@ class Artist:
             "endDate": end_date,
             "offset": offset,
             "limit": limit,
+            "sort": sort,
         }
         result = request_looper(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     def get_retention(
@@ -1067,7 +1092,7 @@ class ArtistAsync:
         end_date=None,
         offset=0,
         limit=100,
-        sort="asc",
+        sort="desc",
     ):
         """
         Get an artist's followers across services.
@@ -1078,7 +1103,7 @@ class ArtistAsync:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
-        :param sort: Sort. Available value asc|desc. Default: asc.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
 
@@ -1091,7 +1116,11 @@ class ArtistAsync:
             "sort": sort,
         }
         result = await request_looper_async(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     async def get_local_audience(
@@ -1101,6 +1130,7 @@ class ArtistAsync:
         end_date=None,
         offset=0,
         limit=100,
+        sort="desc",
     ):
         """
         Get all values for artist followers for a month and located followers for a given date within that month.
@@ -1111,6 +1141,7 @@ class ArtistAsync:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
 
@@ -1120,9 +1151,14 @@ class ArtistAsync:
             "endDate": end_date,
             "offset": offset,
             "limit": limit,
+            "sort": sort,
         }
         result = await request_looper_async(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     async def get_streaming_audience(
@@ -1132,6 +1168,7 @@ class ArtistAsync:
         end_date=None,
         offset=0,
         limit=100,
+        sort="desc",
     ):
         """
         Get the value for listeners/streams/views per artist.
@@ -1142,6 +1179,7 @@ class ArtistAsync:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
         endpoint = f"/api/v2/artist/{artist_uuid}/streaming/{platform}/listening"
@@ -1150,9 +1188,14 @@ class ArtistAsync:
             "endDate": end_date,
             "offset": offset,
             "limit": limit,
+            "sort": sort,
         }
         result = await request_looper_async(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     async def get_local_streaming_audience(
@@ -1162,6 +1205,7 @@ class ArtistAsync:
         end_date=None,
         offset=0,
         limit=100,
+        sort="desc",
     ):
         """
         Get daily values for Spotify monthly listeners and YouTube views per artist.
@@ -1172,6 +1216,7 @@ class ArtistAsync:
         :param end_date: Optional period end date (format YYYY-MM-DD), leave empty for the latest results.
         :param offset: Pagination offset. Default: 0.
         :param limit: Number of results to retrieve. None: no limit. Default: 100.
+        :param sort: Sort. Available value asc|desc. Default: desc.
         :return: JSON response or an empty dictionary.
         """
         endpoint = f"/api/v2/artist/{artist_uuid}/streaming/{platform}"
@@ -1180,9 +1225,14 @@ class ArtistAsync:
             "endDate": end_date,
             "offset": offset,
             "limit": limit,
+            "sort": sort,
         }
         result = await request_looper_async(endpoint, params)
-        return {} if result is None or len(result) == 0 else sort_items_by_date(result)
+        return (
+            {}
+            if result is None or len(result) == 0
+            else sort_items_by_date(result, sort == "desc")
+        )
 
     @staticmethod
     async def get_retention(
