@@ -6,6 +6,7 @@ from .artist import Artist, ArtistAsync
 from .charts import Charts, ChartsAsync
 from .city import City, CityAsync
 from .collaborator import Collaborator, CollaboratorAsync
+from .custom import Custom, CustomAsync
 from .datafeed import DataFeed, DataFeedAsync
 from .distributor import Distributor, DistributorAsync
 from .favorite import Favorite, FavoriteAsync
@@ -80,6 +81,7 @@ class SoundchartsClient:
         self.charts = Charts()
         self.city = City()
         self.collaborator = Collaborator()
+        self.custom = Custom()
         self.data_feed = DataFeed()
         self.distributor = Distributor()
         self.favorite = Favorite()
@@ -162,6 +164,7 @@ class SoundchartsClientAsync:
         self.charts = ChartsAsync()
         self.city = CityAsync()
         self.collaborator = CollaboratorAsync()
+        self.custom = CustomAsync()
         self.data_feed = DataFeedAsync()
         self.distributor = DistributorAsync()
         self.favorite = FavoriteAsync()
